@@ -47,22 +47,23 @@ Output: [3,4,6,16,17]
 
 **Language:** C  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 11.8 MB (beats 70.90%)  
-**Submitted:** 2026-11-20T05:08:01.934Z  
+**Memory:** 11.7 MB (beats 88.49%)  
+**Submitted:** 2026-11-30T17:05:59.548Z  
 
 ```c
 /**
  * Note: The returned array must be malloced, assume caller calls free().
  */
 int* runningSum(int* nums, int numsSize, int* returnSize) {
- *returnSize=numsSize; 
-for(int i=1;i<numsSize;i++)
-{
-
-    nums[i]=nums[i]+nums[i-1];
-
-}
-return nums;   
+    int* result = (int*)malloc(numsSize * sizeof(int));
+    *returnSize = numsSize;
+    
+    result[0] = nums[0];
+    for (int i = 1; i < numsSize; i++) {
+        result[i] = result[i - 1] + nums[i];
+    }
+    
+    return result;
 }
 ```
 
